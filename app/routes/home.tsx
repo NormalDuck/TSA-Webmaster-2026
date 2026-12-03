@@ -1,8 +1,7 @@
 import { env } from "cloudflare:workers";
+import type { Route } from "../+types/root";
 
-import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
-
+// oxlint-disable-next-line no-empty-pattern
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "New React Router App" },
@@ -14,6 +13,6 @@ export function loader() {
   return { message: env.VALUE_FROM_CLOUDFLARE };
 }
 
-export default function Home({ loaderData }: Route.ComponentProps) {
-  return <Welcome message={loaderData.message} />;
+export default function Home() {
+  return <></>;
 }
