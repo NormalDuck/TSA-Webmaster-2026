@@ -9,6 +9,12 @@ import {
 
 import type { Route } from "./+types/root";
 import "./global.css";
+import {
+  NavigationMenu,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu";
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -32,7 +38,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="dark">
+        <NavigationMenu className="bg-background/60 backdrop-blur-xs sticky top-0 max-w-none p-4">
+          <a className="font-heading font-extrabold hover:text-shadow-lg text-shadow-white transition-all duration-300">
+            wAIve
+          </a>
+          <NavigationMenuList className="gap-1">
+            <NavigationMenuLink>Test</NavigationMenuLink>
+            <Progress value={50} className="w-40 ml-auto">
+              <ProgressLabel>Level</ProgressLabel>
+              <ProgressValue></ProgressValue>
+            </Progress>
+          </NavigationMenuList>
+        </NavigationMenu>
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -53,16 +71,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   if (isRouteErrorResponse(error)) {
     message = error.status === 404 ? "404" : "Error";
     details =
-      error.status === 404
-        ? "The requested page could not be found."
-        : error.statusText || details;
+      error.status === 404 ? "The requested page could not be found." : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;
     stack = error.stack;
   }
-
-
-
 
   return (
     <main className="pt-16 p-4 container mx-auto">
