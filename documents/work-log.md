@@ -1,3 +1,4 @@
 | Date       | People | Time | Description                     |
 | ---------- | ------ | ---- | ------------------------------- |
 | 11/28/2026 | junjie | 2    | worked on front page and navbar |
+| 12/2/2026  | junjie | 2    | finalized the navbar            |
