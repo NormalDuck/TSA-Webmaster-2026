@@ -2,3 +2,4 @@
 | ---------- | ------ | ---- | ------------------------------- |
 | 11/28/2026 | junjie | 2    | worked on front page and navbar |
 | 12/2/2026  | junjie | 2    | finalized the navbar            |
+| 12/5/2026  | junjie | 1    |  prototyped the front page view |
