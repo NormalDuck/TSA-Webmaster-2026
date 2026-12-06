@@ -1,5 +1,6 @@
 import {
   isRouteErrorResponse,
+  Link,
   Links,
   Meta,
   Outlet,
@@ -40,10 +41,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body className="dark">
         <NavigationMenu className="bg-background/60 backdrop-blur-xs sticky top-0 max-w-none p-4">
-          <a className="font-heading font-extrabold hover:text-shadow-lg text-shadow-white transition-all duration-300">
+          {/*<Link></Link>*/}
+          <Link to="/" className="font-heading font-extrabold">
             wAIve
-          </a>
-          <NavigationMenuList className="gap-1">
+          </Link>
+          <NavigationMenuList className="gap-1 m-1">
             <NavigationMenuLink>Test</NavigationMenuLink>
             <Progress value={50} className="w-40 ml-auto">
               <ProgressLabel>Level</ProgressLabel>
