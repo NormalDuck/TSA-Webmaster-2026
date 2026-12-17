@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import type { Route } from "../+types/root";
-import { ArrowRight, ListPlusIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { LIPSUM } from "@/lib/lipsum";
 
 // oxlint-disable-next-line no-empty-pattern
@@ -10,6 +10,7 @@ export function meta({}: Route.MetaArgs) {
     { name: "description", content: "Welcome to React Router!" },
   ];
 }
+
 export default function Home() {
   return (
     <div className="flex flex-col gap-10 my-10 mx-20">
