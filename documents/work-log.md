@@ -4,3 +4,4 @@
 | 12/2/2026  | junjie | 2    | finalized the navbar            |
 | 12/5/2026  | junjie | 1    | prototyped the front page view  |
 | 12/13/2026 | junjie | 2    | reworked the front page view    |
+| 12/16/2026 | junjie | 1    | migrated to viteplus            |
