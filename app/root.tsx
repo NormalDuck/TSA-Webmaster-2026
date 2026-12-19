@@ -40,8 +40,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="dark">
-        <NavigationMenu className="bg-background/60 backdrop-blur-xs sticky top-0 max-w-none px-10 py-5 border-white/10 border-b">
-          {/*<Link></Link>*/}
+        <NavigationMenu className="bg-background/60 backdrop-blur-xs sticky top-0 max-w-none px-10 py-2 border-white/10 border-b">
           <Link to="/" className="font-heading font-extrabold">
             wAIve
           </Link>
