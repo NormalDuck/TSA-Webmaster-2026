@@ -5,4 +5,5 @@
 | 12/5/2026  | junjie | 1    | prototyped the front page view        |
 | 12/13/2026 | junjie | 2    | reworked the front page view          |
 | 12/16/2026 | junjie | 1    | migrated to viteplus                  |
-| 12/17/2026 | junjie | 1    | add happy-dom, @testing-library/react |
+| 12/17/2026 | junjie | 2    | add happy-dom, @testing-library/react |
+| 12/19/2026 | junjie | 2    | semi-finalized front page             |

@@ -69,16 +69,22 @@ export default function Home() {
       </div>
 
       {/*<p className="flex justify-center text-5xl">What people have to say</p>*/}
-      <div className="flex justify-center flex-row gap-5 mx-30">
-        <div className="font-bold tracking-tight flex flex-row items-center gap-2 text-nowrap">
-          Our survey says <p className="font-extrabold text-9xl">97%</p>
+      <div className="@container flex justify-center flex-row mx-30">
+        <div className="font-bold tracking-tight flex flex-row items-center gap-[2cqw] text-nowrap text-[2cqw]">
+          Our survey says <p className="font-extrabold text-[7cqw]">97%</p>
           said wAIve helped them get a foundational understanding
         </div>
       </div>
 
       <Separator />
-      <div className="mx-20 italic">"{LIPSUM}" &mdash; Lorem ipsum</div>
+      <i className="mx-20">
+        "{LIPSUM}" &mdash; <i>Junjie Huang, Founder of wAIve</i>
+      </i>
       <Separator />
+
+      <div className="mx-20">
+        What are you waiting for? <Button>Get Started Today.</Button>{" "}
+      </div>
     </div>
   );
 }
