@@ -3,6 +3,7 @@ import type { Route } from "../+types/root";
 import { ArrowRight } from "lucide-react";
 import { LIPSUM } from "@/lib/lipsum";
 import { Separator } from "@/components/ui/separator";
+import { Link } from "react-router";
 
 // oxlint-disable-next-line no-empty-pattern
 export function meta({}: Route.MetaArgs) {
@@ -27,10 +28,13 @@ export default function Home() {
           </p>
 
           <div className="flex gap-5 bottom bottom-0">
-            <Button className="motion-safe:animate-bounce">
-              Get Started Today
-              <ArrowRight />{" "}
-            </Button>
+            <Link to="/courses">
+              <Button className="motion-safe:animate-bounce">
+                Get Started Today
+                <ArrowRight />{" "}
+              </Button>
+            </Link>
+
             <Button variant="secondary">Learn more</Button>
           </div>
         </div>
@@ -81,7 +85,6 @@ export default function Home() {
         "{LIPSUM}" &mdash; <i>Junjie Huang, Founder of wAIve</i>
       </i>
       <Separator />
-
       <div className="mx-20">
         What are you waiting for? <Button>Get Started Today.</Button>{" "}
       </div>

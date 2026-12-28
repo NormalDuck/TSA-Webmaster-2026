@@ -45,7 +45,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             wAIve
           </Link>
           <NavigationMenuList className="gap-1 m-1">
-            <NavigationMenuLink href="/courses">Test</NavigationMenuLink>
+            <NavigationMenuLink href="/courses">Courses</NavigationMenuLink>
             <Progress value={50} className="w-40 ml-auto">
               <ProgressLabel>Level</ProgressLabel>
               <ProgressValue></ProgressValue>
