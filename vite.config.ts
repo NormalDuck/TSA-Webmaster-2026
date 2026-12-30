@@ -36,7 +36,7 @@ export default defineConfig({
   plugins: lazyPlugins(() => [
     !process.env.VITEST && cloudflare({ viteEnvironment: { name: "ssr" } }),
     tailwindcss(),
-    reactRouter(),
+    !process.env.VITEST && reactRouter(),
   ]),
   resolve: {
     tsconfigPaths: true,

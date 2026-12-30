@@ -8,3 +8,13 @@
 | 12/17/2026 | junjie | 2    | add happy-dom, @testing-library/react   |
 | 12/19/2026 | junjie | 2    | semi-finalized front page               |
 | 12/23/2026 | junjie | 2    | started courses page and course content |
+| 12/28/2026 | junjie | 2    | added more course content               |
+
+https://agentskills.io/clients
+https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
+https://www.ibm.com/think/topics/artificial-intelligence
+https://hai.stanford.edu/ai-definitions/what-is-ethical-ai
+https://www.ibm.com/think/topics/ai-agents
+https://www.ibm.com/think/topics/ai-agent-orchestration
+https://www.ibm.com/think/topics/tool-calling
+https://cloud.google.com/learn/what-is-artificial-intelligence

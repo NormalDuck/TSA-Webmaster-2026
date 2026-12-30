@@ -10,27 +10,15 @@ import {
 
 import type { Route } from "./+types/root";
 import "./global.css";
-import {
-  NavigationMenu,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu";
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";
-
-export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
-];
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { getLevel, getXp } from "@/lib/gamification";
+import { useCourseCompletion } from "~/store/couse-completion";
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const xp = useCourseCompletion(getXp);
+  const level = getLevel(xp);
+
   return (
     <html lang="en">
       <head>
@@ -40,19 +28,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="dark">
-        <NavigationMenu className="bg-background/60 backdrop-blur-xs sticky top-0 max-w-none px-10 py-2 border-white/10 border-b">
-          <Link to="/" className="font-heading font-extrabold">
+        <nav className="bg-background/60 backdrop-blur-xs sticky top-0 z-40 max-w-none px-10  border-white/10 border-b grid grid-cols-3 py-5">
+          <Link to="/" className="justify-self-start font-heading font-extrabold text-2xl">
             wAIve
           </Link>
-          <NavigationMenuList className="gap-1 m-1">
-            <NavigationMenuLink href="/courses">Courses</NavigationMenuLink>
-            <Progress value={50} className="w-40 ml-auto">
-              <ProgressLabel>Level</ProgressLabel>
-              <ProgressValue></ProgressValue>
-            </Progress>
-          </NavigationMenuList>
-        </NavigationMenu>
-        {children}
+          <div className="justify-self-center flex gap-5">
+            <Link className="hover:bg-white/10 p-1 duration-500 rounded-sm" to="/courses">
+              Courses
+            </Link>
+            <Link className="hover:bg-white/10 p-1 duration-500 rounded-sm " to="/progress">
+              Progress
+            </Link>
+            <Link className="hover:bg-white/10 p-1 duration-500 rounded-sm" to="/references">
+              References
+            </Link>
+          </div>
+          <Progress value={level.percent} className="justify-self-end w-24 gap-x-2 gap-y-1 sm:w-40">
+            <ProgressLabel>Level {level.number}</ProgressLabel>
+            <ProgressValue>{() => `${xp} XP`}</ProgressValue>
+          </Progress>
+        </nav>
+        <TooltipProvider>{children}</TooltipProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
