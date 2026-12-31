@@ -8,7 +8,31 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility pause-descendants {
+  & *,
+  & *::before,
+  & *::after {
+    animation-play-state: paused;
+  }
+}
+
+@utility text-shrink {
+  container-type: inline-size;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: clamp(0.75rem, 5cqi, 1.5rem);
+}
+
 @theme inline {
+  --animate-scroll-infinite: scroll-infinite 20s linear infinite;
+  @keyframes scroll-infinite {
+    from {
+      translate: 0;
+    }
+    to {
+      translate: -100%;
+    }
+  }
   --font-heading: "Unbounded Variable", sans-serif;
   --font-sans: "IBM Plex Sans Variable", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
@@ -49,7 +73,6 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --animate-show-slow: show-slow 0.35s ease-out both;
   @keyframes show-slow {
     from {
       opacity: 0;
@@ -129,6 +152,12 @@
   --sidebar-ring: oklch(0.56 0.021 213.5);
 }
 
+@keyframes wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -138,5 +167,6 @@
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
 }

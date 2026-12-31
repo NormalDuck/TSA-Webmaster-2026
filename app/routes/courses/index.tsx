@@ -3,6 +3,7 @@ import { COURSES } from "@/lib/courses";
 import { useState } from "react";
 import { Link } from "react-router";
 import { useCourseCompletion } from "~/store/couse-completion";
+import { motion } from "framer-motion";
 
 export function meta() {
   return [{ title: "Courses | wAIve" }];
@@ -73,16 +74,18 @@ export default function Courses() {
     <main className="mx-5 md:mx-30 my-10 flex flex-col gap-5">
       <h1 className="text-5xl font-bold tracking-tight">Courses</h1>
       {COURSES.map(({ slug, title, description, lessons }) => (
-        <CourseSection
-          key={slug}
-          courseTitle={title}
-          description={description}
-          courses={lessons.map((lesson) => ({
-            title: lesson.title,
-            status: completion[slug][lesson.id] ? "Review" : "Start",
-            to: `/courses/${slug}?lesson=${lesson.id}`,
-          }))}
-        />
+        <motion.div layout>
+          <CourseSection
+            key={slug}
+            courseTitle={title}
+            description={description}
+            courses={lessons.map((lesson) => ({
+              title: lesson.title,
+              status: completion[slug][lesson.id] ? "Review" : "Start",
+              to: `/courses/${slug}?lesson=${lesson.id}`,
+            }))}
+          />
+        </motion.div>
       ))}
     </main>
   );

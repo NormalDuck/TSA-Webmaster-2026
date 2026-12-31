@@ -9,7 +9,7 @@ export const LESSON_XP = 20;
 const LESSONS = COURSES.flatMap(({ slug, lessons }) => lessons.map(({ id }) => ({ slug, id })));
 
 /** `share` is the fraction of all lessons a level takes, so levels adjust as lessons are added. */
-const LEVELS = [
+export const LEVELS = [
   { title: "Beachcomber", share: 0 },
   { title: "Wader", share: 0.15 },
   { title: "Swimmer", share: 0.4 },

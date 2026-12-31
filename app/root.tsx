@@ -28,11 +28,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="dark">
-        <nav className="bg-background/60 backdrop-blur-xs sticky top-0 z-40 max-w-none px-10  border-white/10 border-b grid grid-cols-3 py-5">
+        <nav className="bg-background/60 backdrop-blur-xs sticky top-0 z-40 max-w-none px-5 md:px-10 border-white/10 border-b grid grid-cols-2 items-center gap-y-3 py-3 md:grid-cols-3 md:py-5">
           <Link to="/" className="justify-self-start font-heading font-extrabold text-2xl">
             wAIve
           </Link>
-          <div className="justify-self-center flex gap-5">
+          <div className="order-last col-span-2 justify-self-center flex gap-5 md:order-none md:col-span-1">
             <Link className="hover:bg-white/10 p-1 duration-500 rounded-sm" to="/courses">
               Courses
             </Link>
@@ -49,6 +49,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </Progress>
         </nav>
         <TooltipProvider>{children}</TooltipProvider>
+        <footer className="p-10 border-t border-white/10 mt-4 bg-white/5">
+          &copy; 2027 wAIve. All Rights Reserved
+        </footer>
         <ScrollRestoration />
         <Scripts />
       </body>
