@@ -8,6 +8,7 @@ import { useCourseCompletion } from "~/store/couse-completion";
 import type { Route } from "./+types/home";
 import { motion } from "framer-motion";
 import { ScrollingCarousel } from "@/components/scrolling-carousel";
+import { Wave } from "@/components/wave";
 import { LIPSUM } from "@/lib/lipsum";
 
 // oxlint-disable-next-line no-empty-pattern
@@ -152,7 +153,6 @@ export default function Home() {
           <ol className="mt-10 grid gap-2 pb-20 md:grid-cols-5 md:items-end md:pb-0">
             {LEVELS.map(({ title, from }, index) => {
               const targetHeight = index * 50 + 100;
-              console.log(`h-[${targetHeight}px]`);
               return (
                 <motion.li
                   key={title}
@@ -192,17 +192,5 @@ function StartLink({ lastLesson }: { lastLesson: { course: string; lesson: strin
       {lastLesson ? "Continue learning" : "Start learning"}
       <ArrowRight aria-hidden />
     </Link>
-  );
-}
-
-function Wave({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 2880 200"
-      preserveAspectRatio="none"
-      className={cn("absolute bottom-0 left-0 w-[200%] min-w-[1800px] fill-current", className)}
-    >
-      <path d="M0 100C240 0 480 0 720 100S1200 200 1440 100S1920 0 2160 100S2640 200 2880 100V201H0Z" />
-    </svg>
   );
 }

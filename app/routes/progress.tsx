@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Award, Lock } from "lucide-react";
+import { Award, Check, Lock, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";
 import { COURSES } from "@/lib/courses";
@@ -18,12 +18,6 @@ export default function MyProgress() {
   const badges = getBadges(state);
   const { lastLesson } = state;
 
-  const stats = [
-    { label: "Total XP", value: xp },
-    { label: "Badges", value: `${badges.filter(({ earned }) => earned).length}/${badges.length}` },
-    { label: "Complete", value: `${getPercent(state)}%` },
-  ];
-
   return (
     <main className="mx-5 md:mx-30 my-10 flex flex-col gap-8">
       <h1 className="text-5xl font-bold tracking-tight">My progress</h1>
@@ -37,6 +31,7 @@ export default function MyProgress() {
             {() => (level.remaining ? `${level.remaining} XP to next level` : "Top level reached")}
           </ProgressValue>
         </Progress>
+
         <Link
           to={lastLesson ? `/courses/${lastLesson.course}?lesson=${lastLesson.lesson}` : "/courses"}
           className={cn(buttonVariants(), "self-start")}
@@ -44,18 +39,6 @@ export default function MyProgress() {
           {lastLesson ? "Continue where you left off" : "Start learning"}
         </Link>
       </section>
-
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {stats.map(({ label, value }) => (
-          <div
-            key={label}
-            className="flex flex-col-reverse rounded-xl border border-white/10 bg-white/5 p-5"
-          >
-            <dt className="text-muted-foreground">{label}</dt>
-            <dd className="text-3xl font-bold">{value}</dd>
-          </div>
-        ))}
-      </dl>
 
       <section className="flex flex-col gap-4">
         <h2 className="text-3xl font-bold tracking-tight">Courses</h2>
@@ -73,7 +56,7 @@ export default function MyProgress() {
                 {lessons.map(({ id, title: lesson }) => (
                   <li key={id} className="flex justify-between gap-2">
                     <span>{lesson}</span>
-                    <span>{state[slug][id] ? "Done" : "Not started"}</span>
+                    <span>{state[slug][id] ? <Check></Check> : <X></X>}</span>
                   </li>
                 ))}
               </ul>
